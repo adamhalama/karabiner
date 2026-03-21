@@ -4,7 +4,8 @@ export const openApps = {
   o: {
     b: app("Zen"),
     e: app("Visual Studio Code"), // editor
-    a: app("Cursor"), // cursor "ai"
+    a: app("Codex"), // "agent"
+    w: app("Codex"), // write
     t: app("Ghostty"), // terminal
 
     c: app("BusyCal"),
@@ -15,7 +16,6 @@ export const openApps = {
 
     s: app("Spotify"),
     
-    w: app("Texts"),
     r: app("Miro"), // Mi'r'o
     l: app("Notion"),
     i: app("Notion"),

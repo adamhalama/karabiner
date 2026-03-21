@@ -388,13 +388,37 @@
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Cursor.app'"
+                    "shell_command": "open -a 'Codex.app'"
                   }
                 ],
-                "description": "Open -a 'Cursor.app'",
+                "description": "Open -a 'Codex.app'",
                 "type": "basic",
                 "from": {
                   "key_code": "a",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "variable_if",
+                    "name": "hyper_sublayer_o",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "to": [
+                  {
+                    "shell_command": "open -a 'Codex.app'"
+                  }
+                ],
+                "description": "Open -a 'Codex.app'",
+                "type": "basic",
+                "from": {
+                  "key_code": "w",
                   "modifiers": {
                     "optional": [
                       "any"
@@ -580,30 +604,6 @@
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Texts.app'"
-                  }
-                ],
-                "description": "Open -a 'Texts.app'",
-                "type": "basic",
-                "from": {
-                  "key_code": "w",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "conditions": [
-                  {
-                    "type": "variable_if",
-                    "name": "hyper_sublayer_o",
-                    "value": 1
-                  }
-                ]
-              },
-              {
-                "to": [
-                  {
                     "shell_command": "open -a 'Miro.app'"
                   }
                 ],
@@ -751,10 +751,10 @@
               {
                 "to": [
                   {
-                    "shell_command": "open -a 'Messenger.app'"
+                    "shell_command": "open https://www.messenger.com"
                   }
                 ],
-                "description": "Open -a 'Messenger.app'",
+                "description": "Open https://www.messenger.com",
                 "type": "basic",
                 "from": {
                   "key_code": "m",

@@ -1,4 +1,4 @@
-import { open } from "../../utils.ts";          // <- .ts extension!
+import { open } from "../../utils.ts";          // <- .ts extension !
 
 export const browse = {
   b: {
