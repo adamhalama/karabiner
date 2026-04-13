@@ -6,7 +6,7 @@ export const openApps = {
     e: app("Visual Studio Code"), // editor
     a: app("Codex"), // "agent"
     w: app("Codex"), // write
-    t: app("Ghostty"), // terminal
+    t: app("cmux"), // terminal
 
     c: app("BusyCal"),
     m: app("Spark Desktop"), // mail
