@@ -4,8 +4,8 @@ export const openApps = {
   o: {
     b: app("Zen"),
     e: app("Visual Studio Code"), // editor
-    a: app("Codex"), // "agent"
-    w: app("Codex"), // write
+    a: app("ChatGPT"), // "agent"
+    w: app("ChatGPT"), // write
     t: app("cmux"), // terminal
 
     c: app("BusyCal"),
