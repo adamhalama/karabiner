@@ -2,11 +2,11 @@ import { app, open } from "../../utils.ts";
 
 export const openApps = {
   o: {
-    b: app("Zen"),
+    b: app("Ardia"),
     e: app("Visual Studio Code"), // editor
    
-    a: app("T3 Code (Beta)"), // "agent"
-    w: app("T3 Code (Beta)"), // write
+    a: open('-a "$HOME/Library/Application Support/t3-switch/Selected.app"'), // "agent"
+    w: open('-a "$HOME/Library/Application Support/t3-switch/Selected.app"'), // write
     
     // a: app("ChatGPT"), // "agent"
     // w: app("ChatGPT"), // write
