@@ -49,13 +49,30 @@ func focusedThread(_ app: AXUIElement, local: String) -> String? {
 }
 
 typealias JSON = [String: Any]
-enum Failure: Error { case noComposer, login, protocolError, rejected, focusChanged }
+enum Failure: Error { case noComposer, login, protocolError, rejected, focusChanged, pendingPick }
+
+let highest = ["gpt-6.3-astra": 6, "gpt-6.2-sol": 5, "claude-opus-5-6": 4, "gemini-4-neon": 3]
+
+// Caps+M can leave an unsent provider change in the composer. Its model button
+// sits beside Attach and includes the effort, e.g. "Claude Opus 5.6, High".
+func displayedFavorite(_ app: AXUIElement) -> String? {
+    func normalized(_ name: String) -> String {
+        name.lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+    guard let controls = app.element("AXFocusedUIElement")?.element("AXParent")?.element("AXParent"),
+          let children = controls.attribute("AXChildren") as? [AXUIElement] else { return nil }
+    for button in children where button.attribute("AXRole") as? String == "AXPopUpButton" {
+        guard let label = (button.attribute("AXDescription") ?? button.attribute("AXTitle")) as? String,
+              let name = label.components(separatedBy: ",").first else { continue }
+        if let model = highest.keys.first(where: { normalized($0) == normalized(name) }) { return model }
+    }
+    return nil
+}
 
 // Translate effort across providers, retaining other options only on the same provider.
 func selection(from current: JSON, provider: String, model: String) -> JSON {
     let keys = ["codex": "reasoningEffort", "claudeAgent": "effort", "antigravity-proxy": "thought_level"]
     let levels = ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"]
-    let highest = ["gpt-6.3-astra": 6, "gpt-6.2-sol": 5, "claude-opus-5-6": 4, "gemini-4-neon": 3]
     let previous = current["instanceId"] as? String ?? ""
     let options = (current["options"] as? [JSON] ?? []).compactMap { option -> JSON? in
         if let sourceKey = keys[previous], option["id"] as? String == sourceKey,
@@ -138,7 +155,7 @@ func rpc(_ socket: URLSessionWebSocketTask, _ name: String, _ payload: JSON) asy
 
 @MainActor
 func pick(home: URL, cache: URL, thread: String, provider: String, model: String,
-          stillFocused: () -> Bool) async throws {
+          verifyComposer: (String) async throws -> Void) async throws {
     // Serialize only after capturing the target. Recheck it before committing.
     let lock = open(cache.deletingLastPathComponent().appendingPathComponent("lock").path,
                     O_CREAT | O_RDWR | O_EXLOCK, 0o600)
@@ -171,9 +188,10 @@ func pick(home: URL, cache: URL, thread: String, provider: String, model: String
     }
     guard let record = projection["thread"] as? JSON, record["id"] as? String == thread,
           let instance = record["providerInstanceId"] as? String,
-          let current = record["modelSelection"] as? JSON else { throw Failure.protocolError }
-    if current["instanceId"] as? String == provider && current["model"] as? String == model { return }
-    guard stillFocused() else { throw Failure.focusChanged }
+          let current = record["modelSelection"] as? JSON,
+          let saved = current["model"] as? String else { throw Failure.protocolError }
+    try await verifyComposer(saved)
+    if current["instanceId"] as? String == provider && saved == model { return }
     let command = instance == provider ? "thread.model-selection.set" : "provider.switch"
     _ = try await rpc(socket, "dispatchCommand", [
         "commandId": UUID().uuidString, "threadId": thread, "type": command,
@@ -208,8 +226,13 @@ func run() async throws {
     for _ in 0..<10 {
         if let thread = focusedThread(app, local: local) {
             try await pick(home: home, cache: cache, thread: thread,
-                           provider: CommandLine.arguments[1], model: CommandLine.arguments[2]) {
-                front.isActive && focusedThread(app, local: local) == thread
+                           provider: CommandLine.arguments[1], model: CommandLine.arguments[2]) { saved in
+                // Give a previous shortcut one repaint before treating a mismatch as a local pick.
+                if let visible = displayedFavorite(app), visible != saved {
+                    try await Task.sleep(nanoseconds: 25_000_000)
+                    guard displayedFavorite(app) == saved else { throw Failure.pendingPick }
+                }
+                guard front.isActive, focusedThread(app, local: local) == thread else { throw Failure.focusChanged }
             }
             return
         }
