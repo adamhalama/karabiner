@@ -8,14 +8,19 @@ import { system }    from "./system.ts";
 import { move }      from "./move.ts";
 import { raycast }   from "./raycast.ts";
 import { utils }     from "./utils.ts";
+import { t3Code }    from "./t3-code.ts";
 
-/** Merge all sub-layers into a single object, then build the rules */
-export const sublayerRules: KarabinerRules[] = createHyperSubLayers({
+const globalLayers = {
   ...browse,
   ...openApps,
   ...comms,
   ...system,
   ...move,
   ...raycast,
-  ...utils
-});
+  ...utils,
+};
+
+export const sublayerRules: KarabinerRules[] = createHyperSubLayers(
+  globalLayers,
+  t3Code
+);

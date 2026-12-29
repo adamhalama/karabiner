@@ -1,0 +1,16 @@
+#!/bin/sh
+# Compile once, then start the native helper directly on subsequent keypresses.
+set -eu
+umask 077
+source_file="$HOME/.config/karabiner/scripts/t3-model.swift"
+cache="$HOME/Library/Caches/karabiner-t3"
+if [ ! -x "$cache/pick" ] || [ "$source_file" -nt "$cache/pick" ]; then
+  mkdir -p "$cache"
+  temp=$(mktemp -d "$cache/build.XXXXXX")
+  trap 'rm -rf "$temp"' EXIT
+  /usr/bin/swiftc "$source_file" -o "$temp/pick"
+  mv "$temp/pick" "$cache/pick"
+  rmdir "$temp"
+  trap - EXIT
+fi
+exec "$cache/pick" "$@"
