@@ -7,7 +7,7 @@ export interface Manipulator {
   description?: string;
   type: "basic";
   from: From;
-  to?: To[];
+  to?: readonly To[];
   to_after_key_up?: To[];
   to_if_alone?: To[];
   parameters?: Parameters;
@@ -128,7 +128,8 @@ export interface Modifiers {
 
 export interface To {
   key_code?: KeyCode;
-  modifiers?: ModifiersKeys[];
+  modifiers?: readonly ModifiersKeys[];
+  repeat?: boolean;
   shell_command?: string;
   set_variable?: {
     name: string;
