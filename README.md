@@ -17,12 +17,15 @@ In the main composer of a saved local thread, hold **Caps + F** and tap
 proxy. **J** lowers reasoning effort and **K** raises it.
 
 Tap **Caps + F** for the effort picker or **Caps + M** for the model picker.
-Hold **Caps + M** for the usual movement keys.
+On Mac, holding **Caps + M** still gives you the usual movement keys.
+For **J/K** on Mac, bind `composer.decreaseEffort` to `ctrl+shift+,` and
+`composer.increaseEffort` to `ctrl+shift+.` in T3’s keybindings.
 
-The model keys require a fork build with direct composer shortcuts.
-Karabiner sends **Control + Option + Shift** plus the letter. On Windows,
-use **Ctrl + Alt + Shift** plus the same letter. T3 handles selection
-through the composer, with the same options and restrictions as the picker.
+Use a fork build with composer shortcuts. On Mac, Karabiner sends
+**Control + Option + Shift** plus the model letter. The Windows desktop
+fork handles the same Caps chords directly. Release Caps before switching
+apps so T3 can restore Caps Lock. **Ctrl + Alt + Shift** plus the model
+letter also works on Windows.
 
 ## Development
 
