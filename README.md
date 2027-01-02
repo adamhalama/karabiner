@@ -12,9 +12,12 @@ You probably don't want to use my exact configuration, as it's optimized for my 
 
 ## T3 Code (Fork)
 
-In the main composer of a saved local thread, hold **Caps + F** and tap
+In the main composer of a new or saved local thread, hold **Caps + F** and tap
 **A** for Astra, **S** for Sol, **O** for Opus or **N** for Neon through the
 proxy. **J** lowers reasoning effort and **K** raises it.
+
+Before the first send, switching models keeps your text and attachments.
+Use the picker for multi-model drafts.
 
 Tap **Caps + F** for the effort picker or **Caps + M** for the model picker.
 On Mac, holding **Caps + M** still gives you the usual movement keys.
